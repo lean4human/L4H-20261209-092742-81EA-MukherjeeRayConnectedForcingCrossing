@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given an ordered pair of trees $T_1\\in\\mathfrak{T}_{n,p_1}$ and $T_2\\in\\mathfrak{T}_{n,p_2}$",
+      "id": "ordered-trees-common-order",
+      "lean_fragment": "∀ (n p q : ℕ) (V W : Type) [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),\n    G.IsTree → H.IsTree → Fintype.card V = n → Fintype.card W = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathfrak{T}_{n,p}$ consists of finite simple trees with $n$ vertices and exactly $p$ degree-one vertices.",
+      "id": "pendant-vertex-count",
+      "lean_fragment": "noncomputable def problem53LeafCount {V : Type*} (G : SimpleGraph V) : ℕ :=\n  Nat.card {v : V // Nat.card {w : V // G.Adj v w} = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Initially only the vertices in $S$ are colored. At each step a colored vertex may color its unique uncolored neighbor.",
+      "id": "ordinary-zero-forcing",
+      "lean_fragment": "def problem53IsZeroForcing {V : Type*} (G : SimpleGraph V) (S : Set V) : Prop :=\n  ∀ B : Set V, S ⊆ B →\n    (∀ u w : V, u ∈ B → G.Adj u w →\n      (∀ x : V, G.Adj u x → x ≠ w → x ∈ B) → w ∈ B) →\n    ∀ v : V, v ∈ B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that induce a connected subgraph and from which every vertex can be colored.",
+      "id": "initial-induced-connectivity",
+      "lean_fragment": "def problem53ConnectedForcing {V : Type*} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  (G.induce (S : Set V)).Connected ∧ problem53IsZeroForcing G (S : Set V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient $Z_C(T,i)$ counts the $i$-element vertex subsets $S$ that induce a connected subgraph and from which every vertex can be colored.",
+      "id": "coefficient-by-subset-size",
+      "lean_fragment": "noncomputable def problem53Coefficient {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (i : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun S : Finset V => S.card = i ∧ problem53ConnectedForcing G S).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there always an integer $\\ell$ with $1\\le \\ell\\le n$ such that $Z_C(T_1,i)\\le Z_C(T_2,i)$ for every integer $i$ with $1\\le i\\le \\ell$",
+      "id": "cutoff-and-first-inequality",
+      "lean_fragment": "∃ l : ℤ, 1 ≤ l ∧ l ≤ (n : ℤ) ∧\n      ∀ i : ℤ,\n        (1 ≤ i ∧ i ≤ l → problem53Coefficient G i.toNat ≤ problem53Coefficient H i.toNat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$Z_C(T_1,i)\\ge Z_C(T_2,i)$ for every integer $i$ with $\\ell+1\\le i\\le n$?",
+      "id": "second-inequality",
+      "lean_fragment": "(l + 1 ≤ i ∧ i ≤ (n : ℤ) →\n          problem53Coefficient H i.toNat ≤ problem53Coefficient G i.toNat)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c4c99ead83880569da7405071aa05f80a3b3793d",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the full positive assertion for every ordered tree pair. A disproof can exhibit an eligible ordered pair for which every allowed cutoff fails.",
+      "credit": "Sanjay Mukherjee and Papi Ray pose Problem 5.3 and publish the path and star coefficient data. TrureTuring derives the singleton counts in Lean and formalizes their contradiction with the claim.",
+      "motivation": "Problem 5.3 asks whether a prescribed coefficient crossing always exists when two same-order trees may have different leaf counts.",
+      "statement": "Given an ordered pair of trees $T_1\\in\\mathfrak{T}_{n,p_1}$ and $T_2\\in\\mathfrak{T}_{n,p_2}$, is there always an integer $\\ell$ with $1\\le \\ell\\le n$ such that $Z_C(T_1,i)\\le Z_C(T_2,i)$ for every integer $i$ with $1\\le i\\le \\ell$, and $Z_C(T_1,i)\\ge Z_C(T_2,i)$ for every integer $i$ with $\\ell+1\\le i\\le n$?",
+      "title": "Mukherjee–Ray Problem 5.3 on ordered coefficient crossing for connected zero forcing polynomials of trees"
+    },
+    "zh": {
+      "contribution": "冻结目标保留对所有有序树对的肯定命题，可用一个符合条件且使每个允许截点都失败的有序树对来否证。",
+      "credit": "Sanjay Mukherjee 和 Papi Ray 提出问题 5.3，并在论文中给出四顶点路径与星图的系数。TrureTuring 在 Lean 中推出一次项计数并形式化否证。",
+      "motivation": "问题 5.3 询问顶点数相同、叶数可各自选取且次序固定的两棵树，是否总能按指定方向比较两段连通零迫多项式系数。",
+      "statement": "给定有序树对 $T_1\\in\\mathfrak{T}_{n,p_1}$ 和 $T_2\\in\\mathfrak{T}_{n,p_2}$，是否总存在整数 $\\ell$ 满足 $1\\le \\ell\\le n$，使得对每个满足 $1\\le i\\le \\ell$ 的整数 $i$，均有 $Z_C(T_1,i)\\le Z_C(T_2,i)$，并且对每个满足 $\\ell+1\\le i\\le n$ 的整数 $i$，均有 $Z_C(T_1,i)\\ge Z_C(T_2,i)$？",
+      "title": "Mukherjee–Ray 问题 5.3：树的连通零迫多项式系数的有序交叉"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-092742-81EA-MukherjeeRayConnectedForcingCrossing",
+  "review_scope": {
+    "boundary_cases": "The first block always includes index one, and choosing l equal to n makes the second block empty. Singleton initial sets are connected. The leaf helper follows the explicit degree-one definition on page 3.",
+    "correspondence": {
+      "conclusion": "There is an integer cutoff in [1,n] giving the weak comparison from G to H throughout the first block and from H to G throughout the second.",
+      "correspondence": "The finite tree hypotheses, neighbor cardinalities, closure and induced-connectivity predicates, filtered subset counts and both integer-index implications realize the components of the frozen manuscript.",
+      "definitions": "The degree-one count and tree family follow §2. The abstract and §1 define ordinary forcing and initial induced connectivity. The coefficient counts the size-i initial subsets passing both conditions.",
+      "hypotheses": "Both inputs are finite simple trees of the same order, with the stated independent pendant counts. The trees are assigned to the two argument positions before choosing the cutoff.",
+      "reviewer": "site-review-tL3nA_8UnSKGNB2oa3mtgYq246zQimLwqnVUTTkMktc",
+      "scope": "The registered proposition is the entire fixed-order question in v1 Problem 5.3. The same paper's unicyclic formula and extrema, tree greatest-element conjecture and general-graph questions have distinct statements.",
+      "source_statement": "Mukherjee and Ray, On the connected zero forcing polynomial of finite trees, arXiv:2611.10985v1, §5, Problem 5.3, printed and PDF page 21."
+    },
+    "dependencies": "The frozen target depends on Mathlib simple graphs and finite subsets. The separate disproof uses the pinned TrureTuring inductive forcing closure, corresponding subset counts and ConnectedForcingCrossingRefutation.result.",
+    "domains": "The graph inputs range over two independently typed finite carriers, with n, p and q natural and both cutoff and coefficient index integer. Under either implication the index is positive and the conversion to a natural preserves it.",
+    "nonvacuity": "The four-vertex path and four-vertex star satisfy the tree and order requirements. Their unequal leaf counts are two and three. Their index-one counts are two and zero, so the mandatory first comparison fails.",
+    "preparer": "site-publication-c4c99ead83880569da7405071aa05f80a3b3793d",
+    "reviewer": "site-review-tL3nA_8UnSKGNB2oa3mtgYq246zQimLwqnVUTTkMktc",
+    "source_sha256": "4b86065feff97e1ccdf80f4298a0216602d390a687f57ebfb82a3d24f93b1d77",
+    "target_digest": "0119c18de1b5dba2ddf597e54910b97c9dc0f94e032d434809272ada45a458ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sanjay Mukherjee",
+      "Papi Ray"
+    ],
+    "locator": "§5, printed p. 21, Problem 5.3. The definitions are in the abstract (p. 1) and §2 (pp. 3–4).",
+    "path": "README.md",
+    "prior_credit": "Mukherjee and Ray pose Problem 5.3 and give the two polynomials in §4, p. 7. Their four-vertex path P₄ and star K₁,₃ have coefficients 2 and 0 at index one, respectively. In this order, every admissible cutoff puts index one in the first block and would require 2 ≤ 0. TrureTuring formally derives the singleton counts and refutes the full ordered assertion as D5.S3.Combinatorics.Graph.ZeroForcing.ConnectedForcingCrossingRefutation.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "c4c99ead83880569da7405071aa05f80a3b3793d",
+    "sha256": "4b86065feff97e1ccdf80f4298a0216602d390a687f57ebfb82a3d24f93b1d77"
+  },
+  "source_digest": "4b86065feff97e1ccdf80f4298a0216602d390a687f57ebfb82a3d24f93b1d77",
+  "sources": {
+    "README.md": {
+      "sha256": "4b86065feff97e1ccdf80f4298a0216602d390a687f57ebfb82a3d24f93b1d77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Data.Fintype.Powerset\n\n/-- The least set containing `S` and closed under the color change rule is the whole graph. -/\ndef problem53IsZeroForcing {V : Type*} (G : SimpleGraph V) (S : Set V) : Prop :=\n  ∀ B : Set V, S ⊆ B →\n    (∀ u w : V, u ∈ B → G.Adj u w →\n      (∀ x : V, G.Adj u x → x ≠ w → x ∈ B) → w ∈ B) →\n    ∀ v : V, v ∈ B\n\ndef problem53ConnectedForcing {V : Type*} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  (G.induce (S : Set V)).Connected ∧ problem53IsZeroForcing G (S : Set V)\n\nnoncomputable def problem53Coefficient {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (i : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun S : Finset V => S.card = i ∧ problem53ConnectedForcing G S).card\n\nnoncomputable def problem53LeafCount {V : Type*} (G : SimpleGraph V) : ℕ :=\n  Nat.card {v : V // Nat.card {w : V // G.Adj v w} = 1}\n\n/-- The fixed-order assertion in Mukherjee–Ray, arXiv:2611.10985v1, Problem 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n p q : ℕ) (V W : Type) [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),\n    G.IsTree → H.IsTree → Fintype.card V = n → Fintype.card W = n →\n    problem53LeafCount G = p → problem53LeafCount H = q →\n    ∃ l : ℤ, 1 ≤ l ∧ l ≤ (n : ℤ) ∧\n      ∀ i : ℤ,\n        (1 ≤ i ∧ i ≤ l → problem53Coefficient G i.toNat ≤ problem53Coefficient H i.toNat) ∧\n        (l + 1 ≤ i ∧ i ≤ (n : ℤ) →\n          problem53Coefficient H i.toNat ≤ problem53Coefficient G i.toNat)\n",
+    "state": "preparing",
+    "target_digest": "0119c18de1b5dba2ddf597e54910b97c9dc0f94e032d434809272ada45a458ac"
+  },
+  "target_id": "proposition"
+}
