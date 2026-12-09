@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "IsTree includes nonempty connectivity, so there is no tree premise at order zero. At order one the singleton graph is permitted and the only possible cutoff is one.",
+      "clause": "ordered-trees-common-order",
+      "conclusion": "The output is one cutoff for the fixed input order G then H. G supplies the first polynomial and H supplies the second in both comparisons.",
+      "definitions": "SimpleGraph gives symmetric loopless adjacency. IsTree requires a connected acyclic simple graph, and Fintype.card measures the number of vertices of its carrier.",
+      "dependencies": "The frozen Acyclic import supplies SimpleGraph.IsTree and its graph infrastructure. Both Fintype instances provide finite enumerations of the vertex carriers.",
+      "hypotheses": "Both tree proofs and both equalities to the same natural number n are premises. The printed question permits paths, stars and any other trees that meet their respective leaf-count premises.",
+      "nonvacuity": "The path and star on four vertices are two distinct eligible trees, both on Fin 4. Their order is fixed with the path as the first input.",
+      "quantifiers": "The universal binders fix the common order and both simple graphs before the existential cutoff. Each graph has its own independently quantified finite vertex type.",
+      "scope_and_credit": "Section 5 on printed page 21 fixes the two trees in Problem 5.3, using the common-order family notation defined on printed page 4 by Mukherjee and Ray.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit degree-one definition gives P₁ zero leaves and P₂ two. The printed aside on p. 3 that assigns one pendant to the trivial tree conflicts with that definition. Even under that aside the universally quantified pairs remain the same because their leaf labels range independently over all natural numbers.",
+      "clause": "pendant-vertex-count",
+      "conclusion": "The exact degree-one count selects the tree family for each input independently, so the same-order pair need not share a pendant count.",
+      "definitions": "The inner subtype counts all neighbors of a vertex by adjacency, and the outer subtype counts exactly the vertices having one neighbor. The carriers are finite whenever the target uses this helper.",
+      "dependencies": "Nat.card on the adjacency subtype is independent of which finite enumeration is available. SimpleGraph provides every adjacency test used by the definition.",
+      "hypotheses": "Membership in each tree class requires equality to the specified count. The p and q premises permit equality, either strict ordering and any count realized by a tree.",
+      "nonvacuity": "P₄ has two endpoint leaves, whereas K₁,₃ has three leaves. Setting p to two and q to three witnesses the unequal-count domain at n equal to four.",
+      "quantifiers": "The outer natural parameters p and q vary independently. The paired leaf-count premises identify them with the actual counts of G and H.",
+      "scope_and_credit": "The degree-one definition is on printed page 3, the Tₙ,ₚ notation on page 4, and the independent counts in the paragraph immediately before Problem 5.3 on page 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Forces aimed at an already colored target already satisfy the demanded membership. Starting with the full set needs zero steps, and the empty set cannot force any vertex of a nonempty tree.",
+      "clause": "ordinary-zero-forcing",
+      "conclusion": "Every legal force stays inside each closed superset of S, by induction on the steps. Conversely, the terminal colored set of a maximal legal sequence is itself a closed superset, so the displayed property makes that set the full carrier.",
+      "definitions": "A blue source u adjacent to w has every other neighbor blue under the inner universal condition. When w is white the resulting addition is exactly the unique-white-neighbor force of the paper.",
+      "dependencies": "Only adjacency and set membership appear in the frozen closure. The candidate uses the fixed TrureTuring Black.init and Black.force constructors plus induction to identify this closure with the upstream one.",
+      "hypotheses": "The premises require S to be included in B and B to be closed under the rule. Finiteness at the target calls ensures that a sequence of strictly enlarging legal steps terminates.",
+      "nonvacuity": "A singleton at a P₄ endpoint can color the next vertex at every step along the path. A singleton at the star center cannot start because it has three white neighbors.",
+      "quantifiers": "For fixed G and initial S, the definition ranges over every candidate set B containing S. Closure tests every potential source u and target w and yields membership for every vertex v.",
+      "scope_and_credit": "The paper defines the ordinary color change rule in the abstract and §1 on printed page 1. The closed-set formulation encodes the same rule for the finite graphs counted here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each singleton induces a connected graph, and the empty induced graph is disconnected. A singleton still contributes only when it actually forces G.",
+      "clause": "initial-induced-connectivity",
+      "conclusion": "The conjunction holds precisely for a connected zero forcing set as defined in the paper, so both predicates must pass before the subset contributes to a coefficient.",
+      "definitions": "The coercion from Finset to Set identifies the same selected vertices. G.induce retains precisely the edges of G whose endpoints belong to that set.",
+      "dependencies": "Mathlib supplies the induced graph and SimpleGraph.Connected. The other conjunct is the frozen ordinary color change closure.",
+      "hypotheses": "Both initial induced connectivity and forcing the original graph G are required. Connectivity is a condition on the chosen subset at the start of the process.",
+      "nonvacuity": "The entire vertex set of any tree induces that connected tree and is already fully colored. An endpoint singleton of P₄ is also an initially connected forcing set.",
+      "quantifiers": "The conjunction is tested separately for every proposed initial subset S of the given graph G. The induced graph is formed on those vertices alone.",
+      "scope_and_credit": "The abstract on printed page 1 and the first paragraph of printed page 2 require the subgraph induced by the initial forcing set to be connected.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty initial set contributes nothing for a nonempty tree, and there are no eligible sizes beyond n. At size n the whole vertex set contributes one for each tree.",
+      "clause": "coefficient-by-subset-size",
+      "conclusion": "The returned cardinality counts the actual vertex subsets of size i. Different legal sequences starting from a single subset contribute one count in total.",
+      "definitions": "The filter requires subset cardinality i and the connected forcing predicate. The cardinality of this filtered set is the natural coefficient Z_C(G,i).",
+      "dependencies": "Mathlib's Fintype powerset import supplies the finite enumeration of Finset V. The count uses Finset.filter and the immediately preceding connected forcing definition.",
+      "hypotheses": "The Fintype instance supplies the finite universe and classical decidability permits testing the predicate. Both tests use the same initial subset.",
+      "nonvacuity": "At size one in P₄ the two endpoint subsets contribute exactly twice. In K₁,₃ none of the four singleton subsets completes zero forcing.",
+      "quantifiers": "For each graph and size i, the universe in the filter enumerates every finite subset of the vertex carrier once, using the Fintype of Finset V.",
+      "scope_and_credit": "The authors define Z_C(G,i) as the subset count in the abstract on printed page 1 and the discussion on printed page 4. They publish the P₄ and star polynomials on page 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of the first block are included. At l equal to one the block contains exactly one index, and even at l equal to n it still contains index one.",
+      "clause": "cutoff-and-first-inequality",
+      "conclusion": "The first comparison reads Z_C(G,i) ≤ Z_C(H,i) with weak inequality and the original order of the tree arguments.",
+      "definitions": "An integer i in the first interval is positive, so Int.toNat preserves its value as the natural degree for both coefficient evaluations.",
+      "dependencies": "Integer order and Int.toNat handle the index conversion. The shared coefficient helper counts the same mathematical objects for G and H.",
+      "hypotheses": "The cutoff must lie between one and the common order n inclusive. The first implication applies at all integer indices from one through l inclusive.",
+      "nonvacuity": "For every admissible cutoff the hypotheses of the first implication hold at one. The eligible pair P₄ then K₁,₃ would force the false comparison 2 ≤ 0.",
+      "quantifiers": "A single integer cutoff is chosen after the ordered pair and before all integer indices. Every index satisfying the lower bounds is covered simultaneously.",
+      "scope_and_credit": "The first displayed inequality and cutoff bounds in Problem 5.3 on printed page 21 have this orientation. The data used to refute it are printed by Mukherjee and Ray on page 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At l equal to n the second range is empty. At l less than n the second block begins directly after the first and includes the top degree n.",
+      "clause": "second-inequality",
+      "conclusion": "Every index in the second block requires Z_C(G,i) ≥ Z_C(H,i). The implication retains the prescribed direction and both frozen graph arguments.",
+      "definitions": "Both coefficients again use Int.toNat on a positive index. Writing the H coefficient on the left of ≤ expresses the paper's G coefficient on the left of ≥.",
+      "dependencies": "Integer successor determines the lower endpoint. The operation uses the same validated subset count for each graph and needs no auxiliary crossing assumption.",
+      "hypotheses": "The second block starts at l plus one and finishes at the common order n, with both bounds inclusive. Indices outside that interval impose no second comparison.",
+      "nonvacuity": "The admissible choice n equal to four and l equal to one gives a nonempty second range containing indices two, three and four. At index four each tree has coefficient one.",
+      "quantifiers": "The second implication is also under the universal integer index binder and uses the same cutoff chosen once for the ordered trees.",
+      "scope_and_credit": "This is the second display of Problem 5.3 on printed page 21. The Lean disproof refutes the conjunction by its first implication at index one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b94a6cd2385efa511f784737b296a86fefc067ef37b4064a9f53f50e394a2b6d",
+  "repository": "lean4human/L4H-20261209-092742-81EA-MukherjeeRayConnectedForcingCrossing",
+  "reviewer_operation": "site-review-tL3nA_8UnSKGNB2oa3mtgYq246zQimLwqnVUTTkMktc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 PDF defines the color change rule and initial induced connectivity on pages 1–2, the pendant count and size-indexed coefficients on pages 3–4, and the entire assertion on page 21. The frozen text and Lean preserve finite simple trees of common order, arbitrary independent leaf counts and the fixed pair order. In finite graphs legal steps preserve membership in every closed superset of the initial set, and any maximal legal sequence terminates in such a closed superset. Thus the frozen forcing predicate agrees with the source and the filtered cardinality counts exactly the desired subsets. One integer cutoff in [1,n] controls both blocks with the displayed directions. The phrase about one pendant on a trivial tree on page 3 conflicts with the explicit degree-one definition, which the frozen material follows. Any relabeling of that singleton's leaf count leaves the graph pairs covered by the universal assertion because both count labels are unrestricted. The authors give the relevant path and star polynomials on page 7. Their size-one coefficients are two and zero in that order, directly contradicting the mandatory first inequality. The question and polynomial calculations belong to Mukherjee and Ray, and the cited Lean disproof belongs to TrureTuring.",
+  "source_digest": "4b86065feff97e1ccdf80f4298a0216602d390a687f57ebfb82a3d24f93b1d77",
+  "target_id": "proposition"
+}
