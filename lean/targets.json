@@ -24,6 +24,30 @@
           "value": "该问题考察顶点数相同、叶数各自给定的两棵树，其连通零迫多项式的系数能否由一个截点划分为满足指定弱不等式的两段。"
         }
       },
+      "review": {
+        "boundary_cases": "The first block always includes index one, and choosing l equal to n makes the second block empty. Singleton initial sets are connected. The leaf helper follows the explicit degree-one definition on page 3.",
+        "correspondence": {
+          "conclusion": "There is an integer cutoff in [1,n] giving the weak comparison from G to H throughout the first block and from H to G throughout the second.",
+          "correspondence": "The finite tree hypotheses, neighbor cardinalities, closure and induced-connectivity predicates, filtered subset counts and both integer-index implications realize the components of the frozen manuscript.",
+          "definitions": "The degree-one count and tree family follow §2. The abstract and §1 define ordinary forcing and initial induced connectivity. The coefficient counts the size-i initial subsets passing both conditions.",
+          "hypotheses": "Both inputs are finite simple trees of the same order, with the stated independent pendant counts. The trees are assigned to the two argument positions before choosing the cutoff.",
+          "reviewer": "site-review-tL3nA_8UnSKGNB2oa3mtgYq246zQimLwqnVUTTkMktc",
+          "scope": "The registered proposition is the entire fixed-order question in v1 Problem 5.3. The same paper's unicyclic formula and extrema, tree greatest-element conjecture and general-graph questions have distinct statements.",
+          "source_statement": "Mukherjee and Ray, On the connected zero forcing polynomial of finite trees, arXiv:2611.10985v1, §5, Problem 5.3, printed and PDF page 21."
+        },
+        "dependencies": "The frozen target depends on Mathlib simple graphs and finite subsets. The separate disproof uses the pinned TrureTuring inductive forcing closure, corresponding subset counts and ConnectedForcingCrossingRefutation.result.",
+        "domains": "The graph inputs range over two independently typed finite carriers, with n, p and q natural and both cutoff and coefficient index integer. Under either implication the index is positive and the conversion to a natural preserves it.",
+        "evidence": {
+          "audit_sha256": "ec05947086d6b2c51314bf1cc8fb37b507ee6f762327d77aa04565fce2a63b1d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b94a6cd2385efa511f784737b296a86fefc067ef37b4064a9f53f50e394a2b6d"
+        },
+        "nonvacuity": "The four-vertex path and four-vertex star satisfy the tree and order requirements. Their unequal leaf counts are two and three. Their index-one counts are two and zero, so the mandatory first comparison fails.",
+        "preparer": "site-publication-c4c99ead83880569da7405071aa05f80a3b3793d",
+        "reviewer": "site-review-tL3nA_8UnSKGNB2oa3mtgYq246zQimLwqnVUTTkMktc",
+        "source_sha256": "4b86065feff97e1ccdf80f4298a0216602d390a687f57ebfb82a3d24f93b1d77",
+        "target_digest": "0119c18de1b5dba2ddf597e54910b97c9dc0f94e032d434809272ada45a458ac"
+      },
       "source": {
         "authors": [
           "Sanjay Mukherjee",
@@ -35,7 +59,7 @@
         "revision": "c4c99ead83880569da7405071aa05f80a3b3793d",
         "sha256": "4b86065feff97e1ccdf80f4298a0216602d390a687f57ebfb82a3d24f93b1d77"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0119c18de1b5dba2ddf597e54910b97c9dc0f94e032d434809272ada45a458ac"
     }
   }
