@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-092742-81EA-MukherjeeRayConnectedForcingCrossing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Given an ordered pair of trees $T_1\\in\\mathfrak{T}_{n,p_1}$ and $T_2\\in\\mathfrak{T}_{n,p_2}$, is there always an integer $\\ell$ with $1\\le \\ell\\le n$ such that $Z_C(T_1,i)\\le Z_C(T_2,i)$ for every integer $i$ with $1\\le i\\le \\ell$, and $Z_C(T_1,i)\\ge Z_C(T_2,i)$ for every integer $i$ with $\\ell+1\\le i\\le n$?",
+          "title": "Mukherjee–Ray Problem 5.3 on ordered coefficient crossing for connected zero forcing polynomials of trees",
+          "value": "The question asks whether the coefficient sequences of two same-order trees, with independently chosen leaf counts, admit a single cutoff with the prescribed weak inequalities on either side."
+        },
+        "zh": {
+          "statement": "给定有序树对 $T_1\\in\\mathfrak{T}_{n,p_1}$ 和 $T_2\\in\\mathfrak{T}_{n,p_2}$，是否总存在整数 $\\ell$ 满足 $1\\le \\ell\\le n$，使得对每个满足 $1\\le i\\le \\ell$ 的整数 $i$，均有 $Z_C(T_1,i)\\le Z_C(T_2,i)$，并且对每个满足 $\\ell+1\\le i\\le n$ 的整数 $i$，均有 $Z_C(T_1,i)\\ge Z_C(T_2,i)$？",
+          "title": "Mukherjee–Ray 问题 5.3：树的连通零迫多项式系数的有序交叉",
+          "value": "该问题考察顶点数相同、叶数各自给定的两棵树，其连通零迫多项式的系数能否由一个截点划分为满足指定弱不等式的两段。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sanjay Mukherjee",
+          "Papi Ray"
+        ],
+        "locator": "§5, printed p. 21, Problem 5.3. The definitions are in the abstract (p. 1) and §2 (pp. 3–4).",
+        "path": "README.md",
+        "prior_credit": "Mukherjee and Ray pose Problem 5.3 and give the two polynomials in §4, p. 7. Their four-vertex path P₄ and star K₁,₃ have coefficients 2 and 0 at index one, respectively. In this order, every admissible cutoff puts index one in the first block and would require 2 ≤ 0. TrureTuring formally derives the singleton counts and refutes the full ordered assertion as D5.S3.Combinatorics.Graph.ZeroForcing.ConnectedForcingCrossingRefutation.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "c4c99ead83880569da7405071aa05f80a3b3793d",
+        "sha256": "4b86065feff97e1ccdf80f4298a0216602d390a687f57ebfb82a3d24f93b1d77"
+      },
+      "state": "preparing",
+      "target_digest": "0119c18de1b5dba2ddf597e54910b97c9dc0f94e032d434809272ada45a458ac"
+    }
+  }
 }
