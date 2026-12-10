@@ -11,14 +11,18 @@ private theorem problem53IsZeroForcing_iff {V : Type*} (G : SimpleGraph V) (S : 
   · intro h v
     refine h {x | Black G S x} ?_ ?_ v
     · intro x hx
-      exact Black.init hx
+      change Black G S x
+      constructor
+      exact hx
     · intro u w hu huw hrest
       exact Black.force hu huw hrest
   · intro h B hS hstep v
     have hv : Black G S v := h v
-    induction hv with
-    | init hv => exact hS hv
-    | force hu huw hrest ihu ihrest => exact hstep _ _ ihu huw ihrest
+    induction hv
+    · rename_i hx
+      exact hS hx
+    · rename_i _ huw _ ihu ihrest
+      exact hstep _ _ ihu huw ihrest
 
 private theorem problem53Coefficient_eq {V : Type*} [Fintype V]
     (G : SimpleGraph V) (i : ℕ) : problem53Coefficient G i = coefficient G i := by
